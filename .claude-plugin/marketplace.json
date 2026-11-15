@@ -1,0 +1,12 @@
+{
+  "name": "agent-hub",
+  "owner": { "name": "iakacer" },
+  "plugins": [
+    {
+      "name": "agent-hub",
+      "source": "./",
+      "description": "Shared memory and coordination for several AI coding sessions on one project.",
+      "repository": "https://github.com/iakacer/agent-hub"
+    }
+  ]
+}

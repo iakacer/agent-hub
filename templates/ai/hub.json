@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "project": "{{PROJECT}}",
+  "staleLockMinutes": 30,
+  "locks": [],
+  "sessionStart": { "mustRules": true, "claims": true }
+}
