@@ -61,6 +61,10 @@ r = run("locks.mjs", { session_id: "b", cwd: proj, tool_input: { command: "cd we
 check("another session is stopped while it is held", r.out?.hookSpecificOutput?.permissionDecision === "deny", JSON.stringify(r));
 r = run("locks.mjs", { session_id: "b", cwd: proj, tool_input: { command: "npm run build" } }, ["pre"]);
 check("command outside the lock's dir is not touched", !r.out, JSON.stringify(r));
+r = run("locks.mjs", { session_id: "b", cwd: proj, tool_input: { command: 'cd "/x/my-web" && npm run build; cd webapp && npm run check' } }, ["pre"]);
+check("a folder whose name only contains the dir is not touched", !r.out, JSON.stringify(r));
+r = run("locks.mjs", { session_id: "b", cwd: proj, tool_input: { command: 'cd "D:\\proj\\web" && npm run build' } }, ["pre"]);
+check("a Windows path to the dir counts", r.out?.hookSpecificOutput?.permissionDecision === "deny", JSON.stringify(r));
 r = run("locks.mjs", { session_id: "b", cwd: path.join(proj, "web"), tool_input: { command: "npm run build" } }, ["post"]);
 check("another session's post doesn't release it", fs.existsSync(lock), "lock gone");
 r = run("locks.mjs", { session_id: "a", cwd: path.join(proj, "web"), tool_input: { command: "npm run build" } }, ["post"]);

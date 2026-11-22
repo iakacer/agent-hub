@@ -29,8 +29,12 @@ const matching = (cfg.locks || []).filter((l) => {
   }
   if (!re.test(cmd)) return false;
   if (!l.dir) return true;
-  const dir = String(l.dir).replace(/\/+$/, "");
-  return here === dir || here.startsWith(`${dir}/`) || cmd.includes(dir);
+  const dir = String(l.dir).replace(/\\/g, "/").replace(/\/+$/, "");
+  // The folder as a whole path part in the command ("cd web", "D:\proj\web\"), so "web" doesn't match "webapp" or
+  // "my-web" and "site" doesn't match "sites"
+  const part = dir.split("/").map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\\\/]");
+  const named = new RegExp(`(^|[\\s"'=/\\\\])${part}(?=$|[\\s"'/\\\\;&|)])`).test(cmd);
+  return here === dir || here.startsWith(`${dir}/`) || named;
 });
 if (!matching.length) process.exit(0);
 
