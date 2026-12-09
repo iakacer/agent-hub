@@ -82,9 +82,9 @@ check("other commands are not touched", !r.out, JSON.stringify(r));
 
 // Guards (template defaults) and generated files
 const guarded = (command) => run("guards.mjs", { session_id: "g", cwd: proj, tool_input: { command } }).out?.hookSpecificOutput?.permissionDecision === "deny";
-for (const c of ["git add -A", "git add .", "cd web && git add -A", 'git -C "D:/a b/web" add .', "git stash", "git stash pop", "git reset --hard HEAD~1", "git checkout -- .", "git clean -fd", "git push --force", "git push -f origin main", "npm test; git restore ."])
+for (const c of ["git add -A", "git add .", "cd web && git add -A", 'git -C "D:/a b/web" add .', "git stash", "git stash pop", "git stash -u", "git stash --include-untracked", "git stash -m wip", "git reset --hard HEAD~1", "git checkout -- .", "git clean -fd", "git push --force", "git push -f origin main", "git push origin +main", "npm test; git restore ."])
   check(`guard stops: ${c}`, guarded(c), "not stopped");
-for (const c of ["git add web/src/a.ts", "git add ./web/src/a.ts", "git stash list", "git push", "git pull --rebase --autostash", "git checkout -- web/src/a.ts", "git commit -m \"never run git add -A here\"", "echo 'git reset --hard' > notes.txt", "git log --all"])
+for (const c of ["git add web/src/a.ts", "git add ./web/src/a.ts", "git stash list", "git stash show -p", "git push", "git push origin main", "git pull --rebase --autostash", "git checkout -- web/src/a.ts", "git commit -m \"never run git add -A here\"", "echo 'git reset --hard' > notes.txt", "git log --all"])
   check(`guard allows: ${c}`, !guarded(c), "stopped");
 r = run("guards.mjs", { session_id: "g", cwd: proj, tool_input: { file_path: path.join(proj, "web", "src", "data.gen.ts") } });
 check("hand edit to a generated file is stopped, naming the script", r.out?.hookSpecificOutput?.permissionDecision === "deny" && r.out.hookSpecificOutput.permissionDecisionReason.includes("npm run gen"), JSON.stringify(r));

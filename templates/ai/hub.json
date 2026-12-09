@@ -17,7 +17,7 @@
       "reason": "Stage your own files by path: `git add -A` and `git add .` take other sessions' uncommitted work."
     },
     {
-      "match": "(^|[;&|(\\n]\\s*)git(\\s+-C\\s+(\"[^\"]*\"|'[^']*'|\\S+))?\\s+stash(\\s+(push|save|pop|apply|drop|clear)\\b|\\s*($|[;&|]))",
+      "match": "(^|[;&|(\\n]\\s*)git(\\s+-C\\s+(\"[^\"]*\"|'[^']*'|\\S+))?\\s+stash\\b(?!\\s+(list|show)\\b)",
       "reason": "`git stash` takes other sessions' uncommitted work. Commit your own files by path, then `git pull --rebase --autostash`."
     },
     {
@@ -33,7 +33,7 @@
       "reason": "`git clean -f` deletes other sessions' new files."
     },
     {
-      "match": "(^|[;&|(\\n]\\s*)git(\\s+-C\\s+(\"[^\"]*\"|'[^']*'|\\S+))?\\s+push\\b[^\\n;&|]*\\s(--force(-with-lease)?|-f)\\b",
+      "match": "(^|[;&|(\\n]\\s*)git(\\s+-C\\s+(\"[^\"]*\"|'[^']*'|\\S+))?\\s+push\\b[^\\n;&|]*\\s(--force(-with-lease)?\\b|-f\\b|\\+[^\\s+])",
       "reason": "Never force push a shared branch."
     }
   ],
