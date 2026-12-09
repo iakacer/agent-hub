@@ -1,5 +1,6 @@
 // Shared helpers for the agent-hub hooks. No dependencies: Node 18 or newer.
 // Every hook is a no-op unless it finds a hub: a folder with ai/hub.json, at or above the path it starts from.
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -142,3 +143,27 @@ export function deny(reason) {
 }
 
 export const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+
+// Usage counts per project (hooks/usage.mjs), in the plugin's data folder: { since, sessions, items: { key: {...} } }
+const usageFile = (root) => path.join(stateDir(), `usage-${crypto.createHash("sha1").update(path.resolve(root).toLowerCase()).digest("hex").slice(0, 12)}.json`);
+export function readUsage(root) {
+  try {
+    const u = JSON.parse(fs.readFileSync(usageFile(root), "utf8"));
+    return { since: u.since, sessions: u.sessions || 0, items: u.items || {} };
+  } catch {
+    return { since: new Date().toISOString().slice(0, 10), sessions: 0, items: {} };
+  }
+}
+export function writeUsage(root, u) {
+  try {
+    fs.mkdirSync(stateDir(), { recursive: true });
+    const f = usageFile(root), tmp = `${f}.${process.pid}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(u));
+    fs.renameSync(tmp, f);
+  } catch {}
+}
+
+// Size budgets (ai/hub.json "budgets"), so the files every session reads stay small
+export const budgets = (cfg) => ({ changesEntries: 30, statusDone: 20, ...(cfg.budgets || {}) });
+export const countEntries = (text) => liveLines(text).filter((l) => /^##\s+C-\d+/.test(l)).length;
+export const countDone = (text) => liveLines(text).filter((l) => /^\s*-\s*\[x\]/i.test(l)).length;

@@ -24,5 +24,6 @@ Do this before you report to the owner. Keep every entry short: all agents read 
 5. **`ai/RULES.md`:** any rule or decision the owner gave during the task that isn't there yet (dated, with their reason). Mark `[MUST]` only if the owner said so.
 6. **`ai/NOTES.md`:** a watch-out under the path it belongs to, for anything that would trip the next agent working there (a trap, an opt-in, a rejected approach tied to that code).
 7. **`ai/INDEX.md`:** a row for any new doc.
+8. **A mistake that happened twice** (yours or one a Ruled out line already named): propose a check for it (a guard, lint or test) rather than another line of prose.
 
 Then report to the owner in their language: what now works (concrete), what was skipped or failed (with the output), what waits on them, and one next step.

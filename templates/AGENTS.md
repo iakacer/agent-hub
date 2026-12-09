@@ -22,11 +22,11 @@ Each session has its own private memory, and other sessions can't see it. **`ai/
 - **Git, in a working tree other agents also use:**
   - Before you start: `git fetch` and look at what came in (`git log HEAD..@{u} --oneline`).
   - To push: commit your own files first, then `git pull --rebase --autostash`, then `git push`.
-  - Stage your own files by path. Never `git add -A`, `git add .`, `git stash`, `git checkout -- <file>` or `git reset --hard`: they take or destroy other agents' uncommitted work.
+  - Stage your own files by path. Never `git add -A`, `git add .`, `git stash`, `git checkout -- <file>` or `git reset --hard`: they take or destroy other agents' uncommitted work. With the plugin, the guards in `ai/hub.json` stop these commands.
   - If `git status` shows changes you didn't make, leave them alone.
   - Small commits, one topic each. Never force push.
-- **Generated files** are written by scripts (listed in `ai/MAP.md`). Re-run the script, don't edit them by hand.
-- **When the owner corrects you or sets a rule, write it down in the same turn**: `ai/RULES.md` with the date and the owner's reason, and a path note in `ai/NOTES.md` if it is about specific code. Your private memory is not enough; the next session won't see it.
+- **Generated files** are written by scripts (listed in `ai/MAP.md` and `ai/hub.json` `"generated"`, which the plugin enforces). Re-run the script, don't edit them by hand.
+- **When the owner corrects you or sets a rule, write it down in the same turn**: `ai/RULES.md` with the date and the owner's reason, and a path note in `ai/NOTES.md` if it is about specific code. If a machine can check it, add the check (a guard, a lint, a test) instead of more prose. Your private memory is not enough; the next session won't see it.
 - **Must-follow rules are never broken, even when asked.** If a request conflicts with one: stop, quote the rule and its date, and ask the owner. Only the owner adds or removes them.
 
 ## When you finish (every task, before you report to the owner)

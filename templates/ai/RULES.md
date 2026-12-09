@@ -20,6 +20,8 @@ Format: `- [MUST] <rule> (owner, YYYY-MM-DD). Why: <reason>`
 
 Group rules under a heading per topic (Approvals, Privacy, Design, Writing, Product, Working with the owner...). One line each:
 
-`- **<Rule> (owner, YYYY-MM-DD):** <what to do>. Why: <the owner's reason>. <Where it applies, if not everywhere.>`
+`- **<Rule> (owner, YYYY-MM-DD):** <what to do>. Why: <the owner's reason>. <Where it applies, if not everywhere.> Enforced: <check>, when one exists.`
+
+If a machine can check a rule (a command never to run, a file never edited by hand, banned wording), build the check (a guard in `ai/hub.json`, a lint or a test) and keep the rule to one line here. Prose is for what a check can't judge.
 
 When a rule changes, edit it in place and keep the newest date; don't leave two versions.

@@ -44,7 +44,7 @@ If the root is a git repo, ask the owner whether `ai/locks/*.lock` should go in 
 
 For a project that already has `ai/` (an older hub, or one made by hand), keep every word that is there and add only what's missing:
 
-- `ai/hub.json`: create it (the hooks stay off without it). Copy existing lock names from `ai/locks/README.md` into `locks` only if you can write a safe `match` for each; otherwise leave `locks` empty and say so.
+- `ai/hub.json`: create it (the hooks stay off without it). On an existing one, add `"guards"` and `"budgets"` from the template if missing, and list the generated files from `ai/MAP.md` under `"generated"` (`{ "glob": "...", "by": "<command>" }`). Show the owner the guards; run `/agent-hub:audit` once afterwards. Copy existing lock names from `ai/locks/README.md` into `locks` only if you can write a safe `match` for each; otherwise leave `locks` empty and say so.
 - `ai/NOTES.md`: create it from the template. Offer to move path-specific watch-outs from RULES or docs into it, but don't move anything without the owner's yes.
 - `ai/CHANGES.md`: add the `Ruled out:` line to the format block at the top. Old entries stay as they are.
 - `ai/RULES.md`: add the `## Must follow` block at the top with its instructions. Ask the owner which existing rules, if any, become `[MUST]`; mark none on your own.

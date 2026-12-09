@@ -3,5 +3,39 @@
   "project": "{{PROJECT}}",
   "staleLockMinutes": 30,
   "locks": [],
-  "sessionStart": { "mustRules": true, "claims": true }
+  "sessionStart": {
+    "mustRules": true,
+    "claims": true
+  },
+  "budgets": {
+    "changesEntries": 30,
+    "statusDone": 20
+  },
+  "guards": [
+    {
+      "match": "(^|[;&|(\\n]\\s*)git(\\s+-C\\s+(\"[^\"]*\"|'[^']*'|\\S+))?\\s+add\\s+(-A\\b|--all\\b|\\.(\\s|$|;|&))",
+      "reason": "Stage your own files by path: `git add -A` and `git add .` take other sessions' uncommitted work."
+    },
+    {
+      "match": "(^|[;&|(\\n]\\s*)git(\\s+-C\\s+(\"[^\"]*\"|'[^']*'|\\S+))?\\s+stash(\\s+(push|save|pop|apply|drop|clear)\\b|\\s*($|[;&|]))",
+      "reason": "`git stash` takes other sessions' uncommitted work. Commit your own files by path, then `git pull --rebase --autostash`."
+    },
+    {
+      "match": "(^|[;&|(\\n]\\s*)git(\\s+-C\\s+(\"[^\"]*\"|'[^']*'|\\S+))?\\s+reset\\s+--hard\\b",
+      "reason": "`git reset --hard` destroys other sessions' uncommitted work."
+    },
+    {
+      "match": "(^|[;&|(\\n]\\s*)git(\\s+-C\\s+(\"[^\"]*\"|'[^']*'|\\S+))?\\s+(checkout|restore)\\s+(--\\s+)?\\.(\\s|$|;|&)",
+      "reason": "Restoring the whole tree destroys other sessions' uncommitted work. Restore your own files by path."
+    },
+    {
+      "match": "(^|[;&|(\\n]\\s*)git(\\s+-C\\s+(\"[^\"]*\"|'[^']*'|\\S+))?\\s+clean\\s+-\\w*f",
+      "reason": "`git clean -f` deletes other sessions' new files."
+    },
+    {
+      "match": "(^|[;&|(\\n]\\s*)git(\\s+-C\\s+(\"[^\"]*\"|'[^']*'|\\S+))?\\s+push\\b[^\\n;&|]*\\s(--force(-with-lease)?|-f)\\b",
+      "reason": "Never force push a shared branch."
+    }
+  ],
+  "generated": []
 }

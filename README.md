@@ -71,3 +71,7 @@ Everything stays in your project folder. The hooks read `ai/` files and write lo
 - Path notes match by path pattern, not by symbol.
 - A lock is released when the command's tool call ends. A background command keeps its lock until the agent releases it, and a lock left behind by a crash is taken over once it is older than `staleLockMinutes` (30 by default).
 - Claims are not enforced by a hook: a session can't tell its own claim from another's. The routine and the session-start reminder carry them.
+
+## Checks over prose
+
+Rules a machine can check are checked: `ai/hub.json` `"guards"` stop shell commands that must never run (the template ships the shared-tree git rules), and `"generated"` stops hand edits to files written by scripts. The plugin also counts which docs and skills sessions actually open, and `"budgets"` keep the files every session reads small. `/agent-hub:audit` shows the sizes, use and budgets, archives old CHANGES entries and proposes checks and cuts; it deletes nothing without the owner.
