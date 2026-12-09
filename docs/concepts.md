@@ -1,6 +1,6 @@
 # How agent-hub works, and why
 
-Each part exists because something went wrong without it. This is the reasoning, so you can adapt the system instead of copying it blindly.
+Each part was added after something went wrong without it. Knowing why each part is there makes it easier to adapt the system to your own project.
 
 ## The problem
 
@@ -15,11 +15,11 @@ Parallel agent sessions don't share memory. Each starts from the instruction fil
 
 ## The principles
 
-1. **One shared memory, outside any one session.** `ai/` is it. A session's private memory is fine for how to work with the owner, but anything another session needs goes in `ai/`. If it's only in your memory, it doesn't exist for anyone else.
+1. **One shared memory, outside any one session.** `ai/` is it. A session's private memory is fine for how to work with the owner, but anything another session needs goes in `ai/`.
 2. **Read little, at the right time.** Agents pay for every token they read. The hub is split so a session reads the small, always-relevant files (STATUS, the newest CHANGES, the Must follow block) and only its own area's docs (INDEX tells it which). Path notes go one step further: they arrive just before the edit they're about.
 3. **Write as you go, in the same turn.** A rule written "later" is lost when the session ends or is compacted. The routine makes the CHANGES entry part of finishing a task, and `/agent-hub:rule` makes recording a correction part of the reply to it.
 4. **Plain files, plain formats.** Markdown with fixed line formats (`- [~] name · task · paths: ... · since ...`). Any tool can read it, a person can edit it, and a hook can parse it.
-5. **Check before prose.** A rule a machine can check (a command never to run, a file never edited by hand, banned wording) is a check, not a paragraph: a guard in `ai/hub.json`, a lint or a test. Agents skip and forget text; a check stops the mistake even in a session that never read the rule. Prose is for judgment: taste, priorities, when to ask, and the owner's reasons.
+5. **Check before prose.** A rule a machine can check (a command never to run, a file never edited by hand, banned wording) becomes a check: a guard in `ai/hub.json`, a lint or a test. Agents skip and forget text; a check stops the mistake even in a session that never read the rule. Prose is for judgment: taste, priorities, when to ask, and the owner's reasons.
 6. **Measure what is read.** The plugin counts which docs and skills sessions actually open. Text nobody opens is cut or merged; files every session reads stay inside a budget.
 7. **Ask before anything hard to undo.** The defaults in RULES put deleting, repos, DNS, payments and messages to customers behind the owner's yes.
 
@@ -38,7 +38,7 @@ One entry per finished task, newest first. A new session reads down to the last 
 
 ### Rules (`ai/RULES.md`)
 
-The owner's standing decisions, each with a date and the reason. The reason matters: it lets an agent handle a case the rule didn't name. Rules change in place (newest date wins), so there is never a stale second version.
+The owner's standing decisions, each with a date and the reason. The reason lets an agent handle a case the rule didn't name. Rules change in place (newest date wins), so there is never a stale second version.
 
 The **Must follow** block holds the few rules that are never broken, even when someone asks: an agent stops, quotes the rule and its date, and asks the owner. Only the owner adds or removes one, and the plugin shows them at the start of every session, so they're never more than a screen away.
 
