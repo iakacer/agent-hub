@@ -4,5 +4,6 @@
   "description": "Shared memory and coordination for several AI coding sessions on one project: claims, a change log with adapt and ruled-out lines, the owner's rules with must-follow ones, path notes shown before an edit, and build locks taken for you.",
   "author": { "name": "iakacer", "url": "https://github.com/iakacer" },
   "repository": "https://github.com/iakacer/agent-hub",
+  "license": "MIT",
   "keywords": ["multi-agent", "coordination", "memory", "claude-code", "hooks", "agents-md"]
 }

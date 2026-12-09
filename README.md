@@ -1,5 +1,11 @@
 # agent-hub
 
+**English** | [简体中文](README.zh-CN.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Node 18+](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)
+![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-blueviolet.svg)
+
 Shared memory and coordination for several AI coding sessions working on one project at the same time.
 
 When you run three or four agent sessions in parallel (one on the website, one on the back office, one on content), each has its own private memory. They overwrite each other's files, run builds into the same folder, forget what the owner decided yesterday, and retry ideas the owner already turned down. agent-hub gives them one place to look and a short routine to follow.
@@ -27,7 +33,7 @@ And, for Claude Code, a plugin that does the routine for you:
 - **Session start:** every new or compacted session is told the hub exists, shown the must-follow rules and the open claims.
 - **Before an edit:** the notes in `ai/NOTES.md` whose path matches the file appear just before the agent changes it, once per session.
 - **Locks:** commands listed in `ai/hub.json` take their lock before they run and release it after. If another session holds it, the command is stopped with who holds it and since when.
-- **Skills:** `/agent-hub:init` (set up or upgrade a hub), `/agent-hub:start`, `/agent-hub:finish`, `/agent-hub:rule` (record the owner's correction in the shared rules, in the same turn).
+- **Skills:** `/agent-hub:init` (set up or upgrade a hub), `/agent-hub:start`, `/agent-hub:finish`, `/agent-hub:rule` (record the owner's correction in the shared rules, in the same turn), `/agent-hub:audit` (sizes, use and budgets of the agent-facing text; proposes checks and cuts).
 
 ## Install
 
@@ -63,7 +69,7 @@ claude plugin validate .        # checks the manifests
 
 ## Privacy
 
-Everything stays in your project folder. The hooks read `ai/` files and write lock files and a small per-session list of shown notes (in the plugin's data folder). No network, no telemetry.
+Everything stays in your project folder. The hooks read `ai/` files and write lock files, a small per-session list of shown notes and counts of which docs and skills sessions open (the last two in the plugin's data folder, never in the project). No network, no telemetry.
 
 ## Limitations
 
@@ -75,3 +81,7 @@ Everything stays in your project folder. The hooks read `ai/` files and write lo
 ## Checks over prose
 
 Rules a machine can check are checked: `ai/hub.json` `"guards"` stop shell commands that must never run (the template ships the shared-tree git rules), and `"generated"` stops hand edits to files written by scripts. The plugin also counts which docs and skills sessions actually open, and `"budgets"` keep the files every session reads small. `/agent-hub:audit` shows the sizes, use and budgets, archives old CHANGES entries and proposes checks and cuts; it deletes nothing without the owner.
+
+## License
+
+[MIT](LICENSE)
